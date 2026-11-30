@@ -1,0 +1,38 @@
+BURP SUITE REPEATER - EMPTY AND MODIFIED SEARCH INPUTS
+Target: http://127.0.0.1:3000
+Evidence:
+- AST-40 BurbSuite Search Items Empty.png
+- AST-41 BurbSuite Search Items Manipulation.png
+Related Postman input-validation evidence: AST-21 through AST-27
+
+TEST A - EMPTY QUERY
+REQUEST
+GET /rest/products/search?q= HTTP/1.1
+Host: 127.0.0.1:3000
+Accept: */*
+
+RESPONSE
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+OBSERVATION
+The empty query returned HTTP 200 with a comparatively large response.
+
+TEST B - MODIFIED / ENCODED INPUT
+REQUEST
+GET /rest/products/search?q=%27 HTTP/1.1
+Host: 127.0.0.1:3000
+Accept: */*
+
+RESPONSE
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+OBSERVATION
+The encoded apostrophe input returned HTTP 200 with a short response.
+The supplied evidence does not demonstrate SQL error leakage, database
+data extraction, or successful SQL injection.
+
+CONCLUSION
+These are input-handling observations only. SQL injection and XSS were
+not confirmed by the captured tests.

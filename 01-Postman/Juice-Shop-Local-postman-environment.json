@@ -1,0 +1,28 @@
+{
+	"id": "51ef6556-db5a-4e14-9c5d-8dfaad38dd29",
+	"name": "Juice Shop Local",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "basketId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": 120,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-11-30T16:53:32.585Z",
+	"_postman_exported_using": "Postman/12.38.6"
+}

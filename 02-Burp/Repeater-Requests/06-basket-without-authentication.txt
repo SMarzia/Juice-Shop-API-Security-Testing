@@ -1,0 +1,19 @@
+BURP SUITE REPEATER - BASKET REQUEST WITHOUT AUTHENTICATION
+Target: http://127.0.0.1:3000
+Evidence: AST-36 BurbSuite Missing Postman Token.png
+Related evidence: AST-20 Postman User 1 Failed Accessing User 2's Basket
+without Any Authentication Token.png
+
+REQUEST
+GET /rest/basket/7 HTTP/1.1
+Host: 127.0.0.1:3000
+Accept: */*
+
+RESPONSE
+HTTP/1.1 401 Unauthorized
+
+OBSERVATION
+The basket endpoint rejected the request without an Authorization bearer
+token. This confirms an authentication check is present. It does not
+prevent the cross-user access demonstrated when User 1's valid token
+was supplied with basket ID 7.

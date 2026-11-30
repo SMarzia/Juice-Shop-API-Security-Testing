@@ -1,0 +1,17 @@
+BURP SUITE REPEATER - PRODUCT SEARCH (NORMAL INPUT)
+Target: http://127.0.0.1:3000
+Evidence: AST-39 BurbSuite Search Items.png
+
+REQUEST
+GET /rest/products/search?q=apple HTTP/1.1
+Host: 127.0.0.1:3000
+Accept: */*
+
+RESPONSE
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+OBSERVATION
+The normal search term returned HTTP 200 and product data. The captured
+result included the Apple Juice product. This is the baseline search
+behavior for comparison with the modified inputs.

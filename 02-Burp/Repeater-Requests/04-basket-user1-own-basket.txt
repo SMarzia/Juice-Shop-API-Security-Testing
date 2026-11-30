@@ -1,0 +1,24 @@
+BURP SUITE REPEATER - AUTHENTICATED USER'S OWN BASKET
+Target: http://127.0.0.1:3000
+Evidence: AST-37 BurbSuite Basket Access with Original Number.png
+
+REQUEST
+GET /rest/basket/6 HTTP/1.1
+Host: 127.0.0.1:3000
+Authorization: Bearer <REDACTED_USER1_TOKEN>
+Accept: */*
+
+RESPONSE
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "status": "success",
+  "data": {
+    "id": 6
+  }
+}
+
+OBSERVATION
+The authenticated request for User 1's original basket (ID 6) returned
+HTTP 200. The bearer token is redacted.

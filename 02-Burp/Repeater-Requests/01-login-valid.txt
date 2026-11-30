@@ -1,0 +1,34 @@
+BURP SUITE REPEATER - VALID LOGIN
+Target: http://127.0.0.1:3000
+Evidence: AST-33 BurbSuite Successfully Login.png
+
+REQUEST
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Type: application/json
+Accept: */*
+
+{
+  "email": "<LAB_USER_EMAIL>",
+  "password": "<REDACTED_LAB_PASSWORD>"
+}
+
+RESPONSE
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "authentication": {
+    "token": "<REDACTED_AUTHENTICATION_TOKEN>",
+    "bid": "<BASKET_ID>"
+  }
+}
+
+OBSERVATION
+The valid lab login returned HTTP 200 and an authentication object.
+The response included a bearer token and basket identifier. Values are
+redacted in this public evidence copy.
+
+NOTE
+The request/response structure and status are transcribed from the
+provided Burp screenshot. Replace placeholders only in a private lab copy.
